@@ -8,7 +8,7 @@
 
 **看懂项目，做出功能，修到根因。**
 
-面向 **Codex / ZCode** 的七个轻量开发 Skill。按需显式调用，由主 Agent 推进；开发与修复以实际验证和独立 Review 收尾。
+八个轻量开发 Skill。PR 入口当前面向 **Codex**，其他入口面向 **Codex / ZCode**。按需显式调用，由主 Agent 推进；开发与修复以实际验证和独立 Review 收尾。
 
 [选一个入口](#选一个入口) · [安装](#安装) · [宿主与审查](#宿主与审查) · [设计与验证](#设计与验证)
 
@@ -73,7 +73,16 @@ $llenger-merge 把 upstream 的目标版本合入当前 fork，先检查回滚�
 $llenger-clean 检查开发项目有哪些构建缓存可以清理。
 ```
 
-七个入口各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
+### 📬 PR · 从当前状态完成 Git 交付
+
+先核对本地提交、源分支、目标仓库和 PR 状态，再从已有进度继续。在这个入口里，「提交」包含推送和远端核验，「只 commit」止于本地。
+
+```text
+$llenger-pr 把这次改动提个 PR，先别合并。
+$llenger-pr 提交当前改动。
+```
+
+八个入口各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
 
 ## 安装
 
@@ -91,11 +100,12 @@ ln -s "$PWD/skills/llenger-debug" "$HOME/.agents/skills/llenger-debug"
 ln -s "$PWD/skills/llenger-review" "$HOME/.agents/skills/llenger-review"
 ln -s "$PWD/skills/llenger-merge" "$HOME/.agents/skills/llenger-merge"
 ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
+ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 ```
 
 已安装的 Skill 跳过对应链接命令；`ln -s` 不覆盖同名目标。链接指向本仓库，移动仓库后需更新链接。若未出现，重启宿主后重试。
 
-在目标项目中使用上面的调用示例。ZCode 将调用名称的 `$` 换成 `/`，例如 `/llenger-review`。
+在目标项目中使用上面的调用示例。ZCode 的已有入口将调用名称的 `$` 换成 `/`，例如 `/llenger-review`。`$llenger-pr` 当前提供 Codex 入口。
 
 ## 工作方式
 
@@ -108,16 +118,17 @@ ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
 | [Review](skills/llenger-review/SKILL.md) | 明确范围 → 独立审查 → 核实证据；按需修复并复审 | 审查发现 |
 | [Merge](skills/llenger-merge/SKILL.md) | 上游预检 → 合并 → 定向验证 → 基线归因 → 按授权交付 | 本地合并及验证结果 |
 | [Clean](skills/llenger-clean/SKILL.md) | 只读盘点 → 列出具体对象 → 用户确认 → 清理核验 | 清理结果和空间变化 |
+| [PR](skills/llenger-pr/SKILL.md) | 核对状态与目标 → 继续已授权的操作 → 回读结果 | 本地提交、远端分支或 GitHub PR |
 
 - **范围先清楚。** 查得到的问题先查，影响产品方向和验收的选择再集中讨论。
 - **证据能核查。** 区分源码事实、运行观察与推断；测试关注行为，验证确认运行版本和关键副作用。
-- **流程保持轻量。** 七个 Skill 都是纯指令，无运行时依赖；复用已有 Reviewer，不附带调度器、模型配置或角色定义。
+- **流程保持轻量。** 八个 Skill 都是纯指令，无运行时依赖；复用已有 Reviewer，不附带调度器、模型配置或角色定义。
 
 创建分支、commit、push、PR、部署等操作按会话授权执行。缺少验证或独立审查时，会明确报告尚未完成的部分。
 
 ## 宿主与审查
 
-**Agents / How / Merge / Clean** 由主 Agent 完成，不需要子 Agent。**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer`：
+**Agents / How / Merge / Clean / PR** 由主 Agent 完成，不需要子 Agent。**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer`：
 
 - **Codex：** 例如 `~/.codex/agents/Reviewer.toml`，以新鲜上下文独立审查。
 - **ZCode：** 复用 `~/.zcode/agents/Reviewer.md`，每次调用使用全新上下文。
@@ -127,7 +138,7 @@ Reviewer 只审查，不修改被审代码或派生子代理；主 Agent 处理�
 <details>
 <summary>调用策略与宿主说明</summary>
 
-六个 Skill 仅显式调用。各自的 `agents/openai.yaml` 通过 `policy.allow_implicit_invocation: false` 关闭 Codex 隐式触发；ZCode 忽略该文件，按斜杠命令调用。
+各入口按需显式调用。`llenger-pr` 通过 `agents/openai.yaml` 的 `policy.allow_implicit_invocation: false` 关闭 Codex 隐式触发。ZCode 的已有入口按斜杠命令调用。
 
 仓库不提供 Reviewer 角色文件，不改变现有角色或模型设置。安装与发现方式参考 [Codex Skill 文档](https://learn.chatgpt.com/docs/build-skills)。
 

@@ -8,7 +8,7 @@
 
 **Understand the project. Build the feature. Fix the root cause.**
 
-Seven lightweight coding skills for **Codex / ZCode**. Invoke the one you need; the main agent drives the work. Development and fixes finish with actual verification and an independent review.
+Eight lightweight coding skills. The PR skill is currently for **Codex**. The other skills are for **Codex / ZCode**. Invoke the one you need and let the main agent drive the work. Development and fixes finish with actual verification and an independent review.
 
 [Choose an entry point](#choose-an-entry-point) · [Install](#install) · [Hosts and review](#hosts-and-review) · [Design and validation](#design-and-validation)
 
@@ -75,7 +75,16 @@ Inspect disk usage and build artifacts, list exact paths and consequences, and c
 $llenger-clean Find build caches I can clean in my development projects.
 ```
 
-The seven entry points are independent. How is optional before development; an existing handoff workflow continues to carry work-in-progress context.
+### 📬 PR · Complete delivery from the current Git state
+
+Check the local commits, source branch, target repository, and PR state, then resume where work stopped. In this skill, “提交” includes pushing and checking the remote. “Local commit only” stops at the local commit.
+
+```text
+$llenger-pr Open a PR for these changes. Leave it open for review.
+$llenger-pr 提交当前改动。
+```
+
+The eight entry points are independent. How is optional before development, and an existing handoff workflow continues to carry work-in-progress context.
 
 ## Install
 
@@ -93,11 +102,12 @@ ln -s "$PWD/skills/llenger-debug" "$HOME/.agents/skills/llenger-debug"
 ln -s "$PWD/skills/llenger-review" "$HOME/.agents/skills/llenger-review"
 ln -s "$PWD/skills/llenger-merge" "$HOME/.agents/skills/llenger-merge"
 ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
+ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 ```
 
 Skip links for skills already installed; `ln -s` will not overwrite existing targets. The links point to this checkout, so update them if you move it. Restart the host if the skills do not appear.
 
-Use the examples above inside your target project. In ZCode, replace the `$` prefix with `/`, for example `/llenger-review`.
+Use the examples above inside your target project. Existing ZCode entry points use slash commands such as `/llenger-review`. `$llenger-pr` is currently available for Codex.
 
 ## How the work moves
 
@@ -110,16 +120,17 @@ Use the examples above inside your target project. In ZCode, replace the `$` pre
 | [Review](skills/llenger-review/SKILL.md) | Scope → independent review → evidence checks; fixes and re-review on request | Review findings |
 | [Merge](skills/llenger-merge/SKILL.md) | Upstream preflight → merge → targeted checks → baseline comparison → authorized delivery | Local merge and verification results |
 | [Clean](skills/llenger-clean/SKILL.md) | Read-only inventory → exact items → user confirmation → cleanup and verification | Cleanup results and space recovered |
+| [PR](skills/llenger-pr/SKILL.md) | Check state and destination → resume authorized actions → verify the result | A local commit, remote branch, or GitHub PR |
 
 - **Settle the scope.** Investigate what the repository can answer, then discuss choices that affect product direction or acceptance.
 - **Make evidence checkable.** Separate source facts, runtime observations, and inference. Test behavior; verify the running version and important side effects.
-- **Keep the workflow small.** All seven skills are plain instructions with no runtime dependencies. Reuse an existing Reviewer; no scheduler, model configuration, or role definitions are bundled.
+- **Keep the workflow small.** All eight skills are plain instructions with no runtime dependencies. They reuse an existing Reviewer and ship without a scheduler, model configuration, or role definitions.
 
 Branching, commits, pushes, PRs, and deployments follow the authorization given in the conversation. Missing verification or independent review is reported explicitly.
 
 ## Hosts and review
 
-**Agents / How / Merge / Clean** run in the main agent without subagents. **Feature / Debug / Review** need a host with subagent support and an existing `Reviewer` role:
+**Agents / How / Merge / Clean / PR** run in the main agent without subagents. **Feature / Debug / Review** need a host with subagent support and an existing `Reviewer` role:
 
 - **Codex:** for example, `~/.codex/agents/Reviewer.toml`, invoked with fresh context.
 - **ZCode:** reuse `~/.zcode/agents/Reviewer.md`, with a new context on each invocation.
@@ -129,7 +140,7 @@ The Reviewer reviews only: it does not edit the code or spawn subagents. The mai
 <details>
 <summary>Invocation policy and host details</summary>
 
-All six skills require explicit invocation. Each `agents/openai.yaml` sets `policy.allow_implicit_invocation: false` for Codex. ZCode ignores this file and uses slash commands.
+Invoke each entry point when needed. The `llenger-pr` configuration sets `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Existing ZCode entry points use slash commands.
 
 This repository does not supply a Reviewer role file or change existing role or model settings. See the [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills) for installation and discovery.
 
