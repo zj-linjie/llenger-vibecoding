@@ -1,11 +1,11 @@
 ---
-name: llenger-merge
-description: 通过显式调用，将上游版本合入 fork，检查上游风险、定向验证并归因失败；按授权构建与装机。
+name: llenger-upstream-merge
+description: 通过显式调用，将作者上游的分支或版本合入自己的 fork，检查上游风险并验证回归。
 ---
 
-# Llenger Merge
+# Llenger Upstream Merge
 
-显式启用本 Skill 时，先在 commentary 中发送一次启动提示：「🔀 已开启 Merge 模式。」；同一任务后续推进时不重复提示。
+显式启用本 Skill 时，先在 commentary 中发送一次启动提示：「🔀 已开启上游同步模式。」；同一任务后续推进时不重复提示。
 
 由主 Agent 推进。用户仅要求评估时止于只读调查；merge、提交、推送、发布与装机按会话已有授权执行。
 

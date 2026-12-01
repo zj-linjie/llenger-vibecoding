@@ -56,12 +56,12 @@ $llenger-debug 搜索结果翻到第二页后切换筛选条件，页面显示�
 $llenger-review 检查当前分支相对 main 的改动，重点看 provider 接入是否完整。
 ```
 
-### 🔀 Merge · 合入上游，查清回归
+### 🔀 Upstream Merge · 同步作者上游
 
 先查目标版本的上游风险，再合并、分层验证并用旧基线归因失败；按授权构建与装机。
 
 ```text
-$llenger-merge 把 upstream 的目标版本合入当前 fork，先检查回滚和死锁信号，
+$llenger-upstream-merge 把作者上游的目标版本合入当前 fork，先检查回滚和死锁信号，
 完成本地合并与验证。
 ```
 
@@ -73,12 +73,13 @@ $llenger-merge 把 upstream 的目标版本合入当前 fork，先检查回滚�
 $llenger-clean 检查开发项目有哪些构建缓存可以清理。
 ```
 
-### 📬 PR · 从当前状态完成 Git 交付
+### 📬 PR · 提交与 PR 交付
 
 先核对本地提交、源分支、目标仓库和 PR 状态，再从已有进度继续。在这个入口里，「提交」包含推送和远端核验，「只 commit」止于本地。
 
 ```text
 $llenger-pr 把这次改动提个 PR，先别合并。
+$llenger-pr 把这个工作分支合进 main。
 $llenger-pr 提交当前改动。
 ```
 
@@ -98,12 +99,14 @@ ln -s "$PWD/skills/llenger-how" "$HOME/.agents/skills/llenger-how"
 ln -s "$PWD/skills/llenger-feature" "$HOME/.agents/skills/llenger-feature"
 ln -s "$PWD/skills/llenger-debug" "$HOME/.agents/skills/llenger-debug"
 ln -s "$PWD/skills/llenger-review" "$HOME/.agents/skills/llenger-review"
-ln -s "$PWD/skills/llenger-merge" "$HOME/.agents/skills/llenger-merge"
+ln -s "$PWD/skills/llenger-upstream-merge" "$HOME/.agents/skills/llenger-upstream-merge"
 ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
 ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 ```
 
 已安装的 Skill 跳过对应链接命令；`ln -s` 不覆盖同名目标。链接指向本仓库，移动仓库后需更新链接。若未出现，重启宿主后重试。
+
+从 `llenger-merge` 升级时，安装新链接并移除旧链接，改用 `llenger-upstream-merge`。
 
 在目标项目中使用上面的调用示例。ZCode 的已有入口将调用名称的 `$` 换成 `/`，例如 `/llenger-review`。`$llenger-pr` 当前提供 Codex 入口。
 
@@ -116,7 +119,7 @@ ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 | [Feature](skills/llenger-feature/SKILL.md) | 任务书 → 实现 → 验证 → 独立 Review | 本地功能变更 |
 | [Debug](skills/llenger-debug/SKILL.md) | 现象 → 根因证据 → 修复 → 回归 → 独立 Review | 本地故障修复 |
 | [Review](skills/llenger-review/SKILL.md) | 明确范围 → 独立审查 → 核实证据；按需修复并复审 | 审查发现 |
-| [Merge](skills/llenger-merge/SKILL.md) | 上游预检 → 合并 → 定向验证 → 基线归因 → 按授权交付 | 本地合并及验证结果 |
+| [Upstream Merge](skills/llenger-upstream-merge/SKILL.md) | 上游预检 → 合并 → 定向验证 → 基线归因 → 按授权交付 | 上游合入及验证结果 |
 | [Clean](skills/llenger-clean/SKILL.md) | 只读盘点 → 列出具体对象 → 用户确认 → 清理核验 | 清理结果和空间变化 |
 | [PR](skills/llenger-pr/SKILL.md) | 核对状态与目标 → 继续已授权的操作 → 回读结果 | 本地提交、远端分支或 GitHub PR |
 
@@ -128,7 +131,7 @@ ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 
 ## 宿主与审查
 
-**Agents / How / Merge / Clean / PR** 由主 Agent 完成，不需要子 Agent。**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer`：
+**Agents / How / Upstream Merge / Clean / PR** 由主 Agent 完成，不需要子 Agent。**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer`：
 
 - **Codex：** 例如 `~/.codex/agents/Reviewer.toml`，以新鲜上下文独立审查。
 - **ZCode：** 复用 `~/.zcode/agents/Reviewer.md`，每次调用使用全新上下文。
@@ -146,6 +149,6 @@ Reviewer 只审查，不修改被审代码或派生子代理；主 Agent 处理�
 
 ## 设计与验证
 
-Feature、Debug 已有实战使用反馈。Agents、How、Review、Merge 的验证范围和真实项目未覆盖项见 [验证记录](docs/validation.md)，确认后的需求见 [任务书](docs/task-spec.md)。
+Feature、Debug 已有实战使用反馈。Agents、How、Review、Upstream Merge 的验证范围和真实项目未覆盖项见 [验证记录](docs/validation.md)，确认后的需求见 [任务书](docs/task-spec.md)。
 
 选择性借鉴 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的项目理解、职责边界、根因判断和行为验证理念，按个人开发习惯重新编写。后续迭代继续围绕实际使用中的问题展开。
