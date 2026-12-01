@@ -8,7 +8,7 @@
 
 **Understand the project. Build the feature. Fix the root cause.**
 
-Eight lightweight coding skills. The PR skill is currently for **Codex**. The other skills are for **Codex / ZCode**. Invoke the one you need and let the main agent drive the work. Development and fixes finish with actual verification and an independent review.
+Nine lightweight coding skills. The PR skill is currently for **Codex**. The other skills are for **Codex / ZCode**. Invoke the one you need and let the main agent drive the work. Development and fixes finish with actual verification and an independent review.
 
 [Choose an entry point](#choose-an-entry-point) · [Install](#install) · [Hosts and review](#hosts-and-review) · [Design and validation](#design-and-validation)
 
@@ -58,6 +58,15 @@ $llenger-review Review this branch against main.
 Focus on whether the provider integration is complete.
 ```
 
+### 🧪 Ablation · Test whether a mechanism earns its place
+
+Change one mechanism at a time in an isolated copy. Compare behavior and cost under the same conditions before deciding what to keep, remove, or combine.
+
+```text
+$llenger-ablation Check whether the second cache layer still helps.
+Compare cache hits, failure recovery, and latency with the same inputs.
+```
+
 ### 🔀 Upstream Merge · Integrate the author's upstream changes
 
 Check upstream risks before merging, verify the affected paths, and compare failures with the old baseline. Build and install when authorized.
@@ -85,7 +94,7 @@ $llenger-pr Merge this work branch into main.
 $llenger-pr 提交当前改动。
 ```
 
-The eight entry points are independent. How is optional before development, and an existing handoff workflow continues to carry work-in-progress context.
+The nine entry points are independent. How is optional before development, and an existing handoff workflow continues to carry work-in-progress context.
 
 ## Install
 
@@ -101,6 +110,7 @@ ln -s "$PWD/skills/llenger-how" "$HOME/.agents/skills/llenger-how"
 ln -s "$PWD/skills/llenger-feature" "$HOME/.agents/skills/llenger-feature"
 ln -s "$PWD/skills/llenger-debug" "$HOME/.agents/skills/llenger-debug"
 ln -s "$PWD/skills/llenger-review" "$HOME/.agents/skills/llenger-review"
+ln -s "$PWD/skills/llenger-ablation" "$HOME/.agents/skills/llenger-ablation"
 ln -s "$PWD/skills/llenger-upstream-merge" "$HOME/.agents/skills/llenger-upstream-merge"
 ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
 ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
@@ -121,19 +131,20 @@ Use the examples above inside your target project. Existing ZCode entry points u
 | [Feature](skills/llenger-feature/SKILL.md) | Brief → implementation → verification → independent review | Local feature changes |
 | [Debug](skills/llenger-debug/SKILL.md) | Symptom → root-cause evidence → fix → regression checks → independent review | Local bug fix |
 | [Review](skills/llenger-review/SKILL.md) | Scope → independent review → evidence checks; fixes and re-review on request | Review findings |
+| [Ablation](skills/llenger-ablation/SKILL.md) | Establish a baseline → change one mechanism → decide from evidence | Comparison results and a recommendation |
 | [Upstream Merge](skills/llenger-upstream-merge/SKILL.md) | Upstream preflight → merge → targeted checks → baseline comparison → authorized delivery | Upstream integration and verification results |
 | [Clean](skills/llenger-clean/SKILL.md) | Read-only inventory → exact items → user confirmation → cleanup and verification | Cleanup results and space recovered |
 | [PR](skills/llenger-pr/SKILL.md) | Check state and destination → resume authorized actions → verify the result | A local commit, remote branch, or GitHub PR |
 
 - **Settle the scope.** Investigate what the repository can answer, then discuss choices that affect product direction or acceptance.
 - **Make evidence checkable.** Separate source facts, runtime observations, and inference. Test behavior; verify the running version and important side effects.
-- **Keep the workflow small.** All eight skills are plain instructions with no runtime dependencies. They reuse an existing Reviewer and ship without a scheduler, model configuration, or role definitions.
+- **Keep the workflow small.** All nine skills are plain instructions with no runtime dependencies. They reuse an existing Reviewer and ship without a scheduler, model configuration, or role definitions.
 
 Branching, commits, pushes, PRs, and deployments follow the authorization given in the conversation. Missing verification or independent review is reported explicitly.
 
 ## Hosts and review
 
-**Agents / How / Upstream Merge / Clean / PR** run in the main agent without subagents. **Feature / Debug / Review** need a host with subagent support and an existing `Reviewer` role:
+**Agents / How / Ablation / Upstream Merge / Clean / PR** run in the main agent without subagents. **Feature / Debug / Review** need a host with subagent support and an existing `Reviewer` role:
 
 - **Codex:** for example, `~/.codex/agents/Reviewer.toml`, invoked with fresh context.
 - **ZCode:** reuse `~/.zcode/agents/Reviewer.md`, with a new context on each invocation.

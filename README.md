@@ -8,7 +8,7 @@
 
 **看懂项目，做出功能，修到根因。**
 
-八个轻量开发 Skill。PR 入口当前面向 **Codex**，其他入口面向 **Codex / ZCode**。按需显式调用，由主 Agent 推进；开发与修复以实际验证和独立 Review 收尾。
+九个轻量开发 Skill。PR 入口当前面向 **Codex**，其他入口面向 **Codex / ZCode**。按需显式调用，由主 Agent 推进；开发与修复以实际验证和独立 Review 收尾。
 
 [选一个入口](#选一个入口) · [安装](#安装) · [宿主与审查](#宿主与审查) · [设计与验证](#设计与验证)
 
@@ -56,6 +56,14 @@ $llenger-debug 搜索结果翻到第二页后切换筛选条件，页面显示�
 $llenger-review 检查当前分支相对 main 的改动，重点看 provider 接入是否完整。
 ```
 
+### 🧪 Ablation · 验证一个机制值不值得留
+
+在隔离副本中一次改动一个机制，用相同场景对照行为和成本，再决定保留、删除或合并。
+
+```text
+$llenger-ablation 评估第二层缓存是否还有价值，用相同输入对照命中、失败恢复和耗时。
+```
+
 ### 🔀 Upstream Merge · 同步作者上游
 
 先查目标版本的上游风险，再合并、分层验证并用旧基线归因失败；按授权构建与装机。
@@ -83,7 +91,7 @@ $llenger-pr 把这个工作分支合进 main。
 $llenger-pr 提交当前改动。
 ```
 
-八个入口各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
+九个入口各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
 
 ## 安装
 
@@ -99,6 +107,7 @@ ln -s "$PWD/skills/llenger-how" "$HOME/.agents/skills/llenger-how"
 ln -s "$PWD/skills/llenger-feature" "$HOME/.agents/skills/llenger-feature"
 ln -s "$PWD/skills/llenger-debug" "$HOME/.agents/skills/llenger-debug"
 ln -s "$PWD/skills/llenger-review" "$HOME/.agents/skills/llenger-review"
+ln -s "$PWD/skills/llenger-ablation" "$HOME/.agents/skills/llenger-ablation"
 ln -s "$PWD/skills/llenger-upstream-merge" "$HOME/.agents/skills/llenger-upstream-merge"
 ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
 ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
@@ -119,19 +128,20 @@ ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 | [Feature](skills/llenger-feature/SKILL.md) | 任务书 → 实现 → 验证 → 独立 Review | 本地功能变更 |
 | [Debug](skills/llenger-debug/SKILL.md) | 现象 → 根因证据 → 修复 → 回归 → 独立 Review | 本地故障修复 |
 | [Review](skills/llenger-review/SKILL.md) | 明确范围 → 独立审查 → 核实证据；按需修复并复审 | 审查发现 |
+| [Ablation](skills/llenger-ablation/SKILL.md) | 建立基线 → 单变量对照 → 按证据取舍 | 对照结果和取舍建议 |
 | [Upstream Merge](skills/llenger-upstream-merge/SKILL.md) | 上游预检 → 合并 → 定向验证 → 基线归因 → 按授权交付 | 上游合入及验证结果 |
 | [Clean](skills/llenger-clean/SKILL.md) | 只读盘点 → 列出具体对象 → 用户确认 → 清理核验 | 清理结果和空间变化 |
 | [PR](skills/llenger-pr/SKILL.md) | 核对状态与目标 → 继续已授权的操作 → 回读结果 | 本地提交、远端分支或 GitHub PR |
 
 - **范围先清楚。** 查得到的问题先查，影响产品方向和验收的选择再集中讨论。
 - **证据能核查。** 区分源码事实、运行观察与推断；测试关注行为，验证确认运行版本和关键副作用。
-- **流程保持轻量。** 八个 Skill 都是纯指令，无运行时依赖；复用已有 Reviewer，不附带调度器、模型配置或角色定义。
+- **流程保持轻量。** 九个 Skill 都是纯指令，无运行时依赖；复用已有 Reviewer，不附带调度器、模型配置或角色定义。
 
 创建分支、commit、push、PR、部署等操作按会话授权执行。缺少验证或独立审查时，会明确报告尚未完成的部分。
 
 ## 宿主与审查
 
-**Agents / How / Upstream Merge / Clean / PR** 由主 Agent 完成，不需要子 Agent。**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer`：
+**Agents / How / Ablation / Upstream Merge / Clean / PR** 由主 Agent 完成，不需要子 Agent。**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer`：
 
 - **Codex：** 例如 `~/.codex/agents/Reviewer.toml`，以新鲜上下文独立审查。
 - **ZCode：** 复用 `~/.zcode/agents/Reviewer.md`，每次调用使用全新上下文。

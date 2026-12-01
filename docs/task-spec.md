@@ -4,13 +4,14 @@
 
 ## 目标与范围
 
-提供八个自包含的轻量 Skill。PR 入口当前面向 Codex，其他入口面向 Codex 与 ZCode。
+提供九个自包含的轻量 Skill。PR 入口当前面向 Codex，其他入口面向 Codex 与 ZCode。
 
 - `$llenger-agents`：核对项目实际约定 → 创建或精简项目级 `AGENTS.md`；只读检查在对话中给出建议。
 - `$llenger-how`：只读理解项目或子系统 → 运行链路与部署关系 → 后续迭代入口；与已有 handoff 分工。
 - `$llenger-feature`：想法 → 需求讨论 → 任务书 → 开发 → 验证 → 独立 Review → 交付。
 - `$llenger-debug`：截图、报错或现象 → 调查与根因证据 → 修复 → 回归验证 → 独立 Review → 交付。
 - `$llenger-review`：已有代码或变更 → 明确范围与预期 → 独立审查 → 核实并交付发现；用户要求时修复、验证并复审。
+- `$llenger-ablation`：建立基线 → 单变量对照 → 按行为与成本取舍，按授权实施并验证。
 - `$llenger-upstream-merge`：将作者上游合入 fork，检查上游风险、分层验证并用基线归因；按授权构建与装机，只读评估请求止于调查。
 - `$llenger-clean`：盘点清理候选 → 确认范围 → 清理并核验。
 - `$llenger-pr`：核对 Git 与 GitHub 状态，按仓库规则和当前授权交付工作分支、提交或 PR，并核验结果。
@@ -44,6 +45,7 @@
 9. Upstream Merge 遇到相关上游回滚/死锁信号、证实的浏览器回归或版本撞号时交用户决策；浏览器检查映射变更影响路径并默认单 worker；失败采用相同条件下的合并前基线对照，基线同样失败不自动判作 flaky；报告实际交付与未验证范围。
 10. Agents 能为新项目写入已确认的约定，为已有项目提炼有依据的命令和限制，更新时保留仍有效的规则，并保持检查模式只读。
 11. PR 入口能根据现有状态补齐推送、更新或创建 PR，识别 fork 和上游目的地，按仓库规则处理指定目标分支并核验 GitHub 合并结果。合并和提交同时出现时，根据 PR 是否已包含本次交付内容判断从哪一步继续。
+12. Ablation 在相同条件下比较单个机制变更前后的结果，覆盖相关失败场景。只评估时在隔离副本实验，按证据交付取舍建议。
 
 结构校验、隔离样例验证与真实项目验收分别记录；前两者不能替代真实使用验收。
 
@@ -51,6 +53,7 @@
 
 - [ZJ-24 · Feature Skill](https://linear.app/zjlinjie/issue/ZJ-24)
 - [ZJ-25 · Debug Skill](https://linear.app/zjlinjie/issue/ZJ-25)
+- [ajiang-ablation](https://github.com/NanmiCoder/ajiang-vibe-coding-skills/blob/1c769858fa635515731260bb58f06ffd17096178/skills/ajiang-ablation/SKILL.md) 提供了单变量对照与按证据退役旧机制的思路。
 - [ZJ-30 · pstack 吸收讨论](https://linear.app/zjlinjie/issue/ZJ-30)：此前落实 How 与开发修复规则增强；Review 延续其中证据原则，并按用户确认的角色分工落实，其余候选不在范围内。
 - [P-ZJ-5 · llenger-merge 提案](https://linear.app/zjlinjie/document/llenger-merge-skill-提案上游合并经验沉淀03128-回滚事件-11f8c9691044)：采用五段工作流，将案例数据留在目标项目，并收紧失败归因的证据要求。
 
