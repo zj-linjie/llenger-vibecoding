@@ -141,7 +141,9 @@ ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 
 ## 宿主与审查
 
-**Agents / How / Ablation / Upstream Merge / Clean / PR** 由主 Agent 完成，不需要子 Agent。**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer`：
+**How / Feature / Debug / Review** 在大型仓库中初步查找后仍需跨模块定位时，由主 Agent 调用已有的 `Explorer` 只读定位。简单定位或角色不可用时由主 Agent 继续。**Agents / Ablation / Upstream Merge / Clean / PR** 由主 Agent 完成。
+
+**Feature / Debug / Review** 需要宿主提供子 Agent 调用能力及已配置的 `Reviewer` 才能完成独立审查。
 
 - **Codex：** 例如 `~/.codex/agents/Reviewer.toml`，以新鲜上下文独立审查。
 - **ZCode：** 复用 `~/.zcode/agents/Reviewer.md`，每次调用使用全新上下文。
