@@ -144,7 +144,9 @@ Branching, commits, pushes, PRs, and deployments follow the authorization given 
 
 ## Hosts and review
 
-**Agents / How / Ablation / Upstream Merge / Clean / PR** run in the main agent without subagents. **Feature / Debug / Review** need a host with subagent support and an existing `Reviewer` role:
+**How / Feature / Debug / Review** use the existing `Explorer` for read-only code discovery when an initial search in a large repository leaves entry points or call paths to trace across modules. The main agent handles straightforward lookups or continues directly when Explorer is unavailable. **Agents / Ablation / Upstream Merge / Clean / PR** run in the main agent.
+
+**Feature / Debug / Review** require a host with subagent support and an existing `Reviewer` role to complete independent review.
 
 - **Codex:** for example, `~/.codex/agents/Reviewer.toml`, invoked with fresh context.
 - **ZCode:** reuse `~/.zcode/agents/Reviewer.md`, with a new context on each invocation.

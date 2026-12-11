@@ -23,6 +23,7 @@
 - Codex 的 `llenger-pr` 仅显式调用，通过 `agents/openai.yaml` 中的 `policy.allow_implicit_invocation: false` 关闭隐式触发；其他入口沿用各自调用配置。
 - Agents 由主 Agent 完成，写入范围限于目标项目指令文件，复用仓库证据和已有约定。
 - How 由主 Agent 只读调查，默认在对话交付，不依赖 Reviewer，不作为其他 Skill 的前置步骤。
+- How、Feature、Debug、Review 在大型仓库中初步查找后仍需跨模块定位时，由主 Agent 调用一个既有 Explorer 只读定位关键文件与调用路径。简单定位或角色不可用时由主 Agent 继续。
 - Upstream Merge 由主 Agent 完成，不强制子 Agent；使用目标项目文档维护环境配方、版本规则和已知失败数据，不把案例与本机数据内嵌到通用 Skill。
 - Feature、Debug 由主 Agent 负责实现、验证、修正审查发现的问题与最终验收；现有 Reviewer 以新鲜上下文独立审查稳定后的变更。
 - Review 由主 Agent 调度一个既有 Reviewer，默认保持被审代码不变；Explorer 仅定位、ExpertAdvisor 仅专项分析、Executor 仅在获准修复后按需实现，均不代替 Reviewer，也不由 Reviewer 派生。
