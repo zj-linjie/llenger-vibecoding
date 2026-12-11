@@ -156,7 +156,7 @@ The Reviewer reviews only: it does not edit the code or spawn subagents. The mai
 <details>
 <summary>Invocation policy and host details</summary>
 
-Invoke each entry point when needed. The `llenger-pr` configuration sets `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Existing ZCode entry points use slash commands.
+Codex can select How and Review from natural-language requests. Debug can be selected when the user asks to diagnose or fix a specific failure. Clean remains available for disk space and build cache requests. Agents, Feature, Ablation, Upstream Merge, and PR use explicit `$` invocation. Existing ZCode entry points use slash commands.
 
 This repository does not supply a Reviewer role file or change existing role or model settings. See the [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills) for installation and discovery.
 

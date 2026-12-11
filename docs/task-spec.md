@@ -20,7 +20,7 @@
 
 ## 已确认的共同约束
 
-- Codex 的 `llenger-pr` 仅显式调用，通过 `agents/openai.yaml` 中的 `policy.allow_implicit_invocation: false` 关闭隐式触发；其他入口沿用各自调用配置。
+- Codex 可隐式调用 How、Review 和 Clean。Debug 仅在用户明确要求排查或修复具体故障时隐式调用。Agents、Feature、Ablation、Upstream Merge、PR 保留显式调用。
 - Agents 由主 Agent 完成，写入范围限于目标项目指令文件，复用仓库证据和已有约定。
 - How 由主 Agent 只读调查，默认在对话交付，不依赖 Reviewer，不作为其他 Skill 的前置步骤。
 - How、Feature、Debug、Review 在大型仓库中初步查找后仍需跨模块定位时，由主 Agent 调用一个既有 Explorer 只读定位关键文件与调用路径。简单定位或角色不可用时由主 Agent 继续。
@@ -35,7 +35,7 @@
 
 ## 验收
 
-1. Skill 目录符合结构标准，名称与目录一致；`llenger-pr` 的显式调用策略正确。
+1. Skill 目录符合结构标准，名称与目录一致。Codex 能从自然语言识别只读理解、独立审查和具体故障排查。普通开发请求按当前任务推进。
 2. 使用一次真实小型 Feature：从需求收敛到实现、验证、独立 Review 和交付，且不擅自执行 Git 交付操作。
 3. 使用一次真实截图或故障描述：能自主定位，给出可核查的根因证据，修复并验证，完成独立 Review。
 4. Reviewer 不可用或证据不足时明确报告受阻环节，不冒充完成。
