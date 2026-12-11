@@ -8,7 +8,7 @@
 
 **看懂项目，做出功能，修到根因。**
 
-九个轻量开发 Skill。PR 入口当前面向 **Codex**，其他入口面向 **Codex / ZCode**。按需显式调用，由主 Agent 推进；开发与修复以实际验证和独立 Review 收尾。
+九个轻量开发 Skill。PR 入口当前面向 **Codex**，其他入口面向 **Codex / ZCode**。由主 Agent 推进，开发与修复以实际验证和独立 Review 收尾。
 
 [选一个入口](#选一个入口) · [安装](#安装) · [宿主与审查](#宿主与审查) · [设计与验证](#设计与验证)
 
@@ -153,7 +153,7 @@ Reviewer 只审查，不修改被审代码或派生子代理；主 Agent 处理�
 <details>
 <summary>调用策略与宿主说明</summary>
 
-各入口按需显式调用。`llenger-pr` 通过 `agents/openai.yaml` 的 `policy.allow_implicit_invocation: false` 关闭 Codex 隐式触发。ZCode 的已有入口按斜杠命令调用。
+Codex 可以根据自然语言请求调用 How 和 Review。用户明确要求排查或修复具体故障时可隐式调用 Debug，磁盘或构建缓存问题仍可隐式调用 Clean。Agents、Feature、Ablation、Upstream Merge 和 PR 继续通过 `$` 点名调用。ZCode 的已有入口按斜杠命令调用。
 
 仓库不提供 Reviewer 角色文件，不改变现有角色或模型设置。安装与发现方式参考 [Codex Skill 文档](https://learn.chatgpt.com/docs/build-skills)。
 

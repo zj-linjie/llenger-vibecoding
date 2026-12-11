@@ -1,11 +1,11 @@
 ---
 name: llenger-review
-description: 通过显式调用，对已有代码或变更执行有证据的独立审查；用户要求时再修复并复审。
+description: 独立代码审查。用户要求只读复核未提交的工作区改动、提交、分支或 PR 时使用，重点找实际回归和需求遗漏，给出文件位置与证据。复用一个现有 Reviewer。开发中的自查和验收沿用当前流程。
 ---
 
 # Llenger Review
 
-显式启用本 Skill 时，先在 commentary 中发送一次启动提示：「🧾 已开启 Review 模式。」；同一任务后续推进时不重复提示。
+启用本 Skill 时，在 commentary 中发送一次「🧾 已开启 Review 模式。」
 
 由主 Agent 确定范围、调度和交付，默认只审查已有工作；复用现有 `Reviewer` 独立判断，不改动角色或模型配置。
 
