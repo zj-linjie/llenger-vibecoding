@@ -33,7 +33,7 @@ the model request path, and where I would add a custom provider.
 
 ### 🛠️ Feature · Turn an idea into a verifiable change
 
-Settle the goal, scope, and acceptance criteria. Build the smallest sufficient implementation, verify its behavior, and get an independent review.
+Settle the goal, scope, and acceptance criteria. When implementation starts, Feature creates or reuses a local feature branch in the current directory by default. You decide whether to open a separate worktree. Feature then implements the change, verifies it, and gets an independent review.
 
 ```text
 $llenger-feature Add status filtering to the task list.
@@ -140,7 +140,7 @@ Use the examples above inside your target project. Existing ZCode entry points u
 - **Make evidence checkable.** Separate source facts, runtime observations, and inference. Test behavior; verify the running version and important side effects.
 - **Keep the workflow small.** All nine skills are plain instructions with no runtime dependencies. They reuse an existing Reviewer and ship without a scheduler, model configuration, or role definitions.
 
-Branching, commits, pushes, PRs, and deployments follow the authorization given in the conversation. Missing verification or independent review is reported explicitly.
+Feature prepares a local feature branch by default. All other branch creation, commits, pushes, PRs, merges, and deployments follow the authorization given in the conversation. Missing verification or independent review is reported explicitly.
 
 ## Hosts and review
 
