@@ -8,7 +8,7 @@
 
 **看懂项目，做出功能，修到根因。**
 
-九个轻量开发 Skill。PR 入口当前面向 **Codex**，其他入口面向 **Codex / ZCode**。由主 Agent 推进，开发与修复以实际验证和独立 Review 收尾。
+十个轻量开发 Skill。PR 和 GPTSeek 当前面向 **Codex**，其余入口支持 **Codex / ZCode**。Feature 和 Debug 以实际验证和独立 Review 收尾。
 
 [选一个入口](#选一个入口) · [安装](#安装) · [宿主与审查](#宿主与审查) · [设计与验证](#设计与验证)
 
@@ -91,7 +91,18 @@ $llenger-pr 把这个工作分支合进 main。
 $llenger-pr 提交当前改动。
 ```
 
-九个入口各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
+### 🧠 GPTSeek · GPT 拆解和验收，DeepSeek 执行
+
+GPT 主 Agent 制定方案，通过 Codex 原生 `spawn_agent` 派发任务，检查实际改动并运行关键验证。OpenCode Go 的 DeepSeek 子代理负责实现、测试和返工。
+
+```text
+$llenger-gptseek 为搜索框增加键盘导航，补上回归测试。
+$llenger-gptseek fast 修复搜索结果重复的问题，验证分页场景。
+```
+
+每次调用默认使用 **DeepSeek V4.1 Flash**。只有明确指定 `fast` 才使用 **Flash Fast**。同一次任务的所有子代理沿用所选模型，派发失败时会报告原因。
+
+十个入口各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
 
 ## 安装
 
@@ -111,13 +122,14 @@ ln -s "$PWD/skills/llenger-ablation" "$HOME/.agents/skills/llenger-ablation"
 ln -s "$PWD/skills/llenger-upstream-merge" "$HOME/.agents/skills/llenger-upstream-merge"
 ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
 ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
+ln -s "$PWD/skills/llenger-gptseek" "$HOME/.agents/skills/llenger-gptseek"
 ```
 
 已安装的 Skill 跳过对应链接命令；`ln -s` 不覆盖同名目标。链接指向本仓库，移动仓库后需更新链接。若未出现，重启宿主后重试。
 
 从 `llenger-merge` 升级时，安装新链接并移除旧链接，改用 `llenger-upstream-merge`。
 
-在目标项目中使用上面的调用示例。ZCode 的已有入口将调用名称的 `$` 换成 `/`，例如 `/llenger-review`。`$llenger-pr` 当前提供 Codex 入口。
+在目标项目中使用上面的调用示例。ZCode 的已有入口将调用名称的 `$` 换成 `/`，例如 `/llenger-review`。`$llenger-pr` 和 `$llenger-gptseek` 仅支持 Codex。
 
 ## 工作方式
 
@@ -132,14 +144,17 @@ ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
 | [Upstream Merge](skills/llenger-upstream-merge/SKILL.md) | 上游预检 → 合并 → 定向验证 → 基线归因 → 按授权交付 | 上游合入及验证结果 |
 | [Clean](skills/llenger-clean/SKILL.md) | 只读盘点 → 列出具体对象 → 用户确认 → 清理核验 | 清理结果和空间变化 |
 | [PR](skills/llenger-pr/SKILL.md) | 核对状态与目标 → 继续已授权的操作 → 回读结果 | 本地提交、远端分支或 GitHub PR |
+| [GPTSeek](skills/llenger-gptseek/SKILL.md) | GPT 拆解 → DeepSeek 执行 → GPT 验收 | 任务产物、模型分工与验证结果 |
 
 - **范围先清楚。** 查得到的问题先查，影响产品方向和验收的选择再集中讨论。
 - **证据能核查。** 区分源码事实、运行观察与推断；测试关注行为，验证确认运行版本和关键副作用。
-- **流程保持轻量。** 九个 Skill 都是纯指令，无运行时依赖；复用已有 Reviewer，不附带调度器、模型配置或角色定义。
+- **流程保持轻量。** 所有 Skill 都是纯指令，仓库不附带调度器、模型配置或角色定义。
 
 除 Feature 默认准备本地功能分支外，创建分支、commit、push、PR、合并和部署等操作按会话授权执行。缺少验证或独立审查时，会明确报告尚未完成的部分。
 
 ## 宿主与审查
+
+**GPTSeek** 需要 Codex 支持指定子代理模型，并能通过 OpenCode Go 访问所选模型。使用 Magpie 时，在 **Agent → Codex → 详情** 开启「Codex 子代理可用任意模型」，然后新建一个 Codex 会话。之后在该会话中调用 Skill 即可，无需为每个子任务手动新建会话。
 
 **How / Feature / Debug / Review** 在大型仓库中初步查找后仍需跨模块定位时，由主 Agent 调用已有的 `Explorer` 只读定位。简单定位或角色不可用时由主 Agent 继续。**Agents / Ablation / Upstream Merge / Clean / PR** 由主 Agent 完成。
 
@@ -153,7 +168,7 @@ Reviewer 只审查，不修改被审代码或派生子代理；主 Agent 处理�
 <details>
 <summary>调用策略与宿主说明</summary>
 
-Codex 可以根据自然语言请求调用 How 和 Review。用户明确要求排查或修复具体故障时可隐式调用 Debug，磁盘或构建缓存问题仍可隐式调用 Clean。Agents、Feature、Ablation、Upstream Merge 和 PR 继续通过 `$` 点名调用。ZCode 的已有入口按斜杠命令调用。
+Codex 可以根据自然语言请求调用 How 和 Review。用户明确要求排查或修复具体故障时可隐式调用 Debug，磁盘或构建缓存问题仍可隐式调用 Clean。Agents、Feature、Ablation、Upstream Merge、PR 和 GPTSeek 继续通过 `$` 点名调用。ZCode 的已有入口按斜杠命令调用。
 
 仓库不提供 Reviewer 角色文件，不改变现有角色或模型设置。安装与发现方式参考 [Codex Skill 文档](https://learn.chatgpt.com/docs/build-skills)。
 

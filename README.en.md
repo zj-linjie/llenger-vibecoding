@@ -8,7 +8,7 @@
 
 **Understand the project. Build the feature. Fix the root cause.**
 
-Nine lightweight coding skills. The PR skill is currently for **Codex**. The other skills are for **Codex / ZCode**. Invoke the one you need and let the main agent drive the work. Development and fixes finish with actual verification and an independent review.
+Ten lightweight coding skills. PR and GPTSeek are currently available for **Codex**. The other skills support **Codex / ZCode**. Feature and Debug finish with verification and independent review.
 
 [Choose an entry point](#choose-an-entry-point) · [Install](#install) · [Hosts and review](#hosts-and-review) · [Design and validation](#design-and-validation)
 
@@ -94,7 +94,18 @@ $llenger-pr Merge this work branch into main.
 $llenger-pr 提交当前改动。
 ```
 
-The nine entry points are independent. How is optional before development, and an existing handoff workflow continues to carry work-in-progress context.
+### 🧠 GPTSeek · GPT plans and verifies, DeepSeek executes
+
+The GPT lead plans the work, delegates through Codex’s native `spawn_agent`, inspects the changes, and runs key checks. DeepSeek subagents on OpenCode Go implement, test, and revise the work.
+
+```text
+$llenger-gptseek Add keyboard navigation to the search box and cover it with regression tests.
+$llenger-gptseek fast Fix duplicate search results and verify pagination.
+```
+
+Each invocation defaults to **DeepSeek V4.1 Flash**. Explicitly request `fast` to use **Flash Fast**. All subagents use the selected model throughout the task. GPTSeek reports dispatch failures without switching models.
+
+The ten entry points are independent. How is optional before development, and an existing handoff workflow continues to carry work-in-progress context.
 
 ## Install
 
@@ -114,13 +125,14 @@ ln -s "$PWD/skills/llenger-ablation" "$HOME/.agents/skills/llenger-ablation"
 ln -s "$PWD/skills/llenger-upstream-merge" "$HOME/.agents/skills/llenger-upstream-merge"
 ln -s "$PWD/skills/llenger-clean" "$HOME/.agents/skills/llenger-clean"
 ln -s "$PWD/skills/llenger-pr" "$HOME/.agents/skills/llenger-pr"
+ln -s "$PWD/skills/llenger-gptseek" "$HOME/.agents/skills/llenger-gptseek"
 ```
 
 Skip links for skills already installed; `ln -s` will not overwrite existing targets. The links point to this checkout, so update them if you move it. Restart the host if the skills do not appear.
 
 When upgrading from `llenger-merge`, install the new link, remove the old link, and use `llenger-upstream-merge`.
 
-Use the examples above inside your target project. Existing ZCode entry points use slash commands such as `/llenger-review`. `$llenger-pr` is currently available for Codex.
+Use the examples above inside your target project. Existing ZCode entry points use slash commands such as `/llenger-review`. `$llenger-pr` and `$llenger-gptseek` are currently Codex-only.
 
 ## How the work moves
 
@@ -135,14 +147,17 @@ Use the examples above inside your target project. Existing ZCode entry points u
 | [Upstream Merge](skills/llenger-upstream-merge/SKILL.md) | Upstream preflight → merge → targeted checks → baseline comparison → authorized delivery | Upstream integration and verification results |
 | [Clean](skills/llenger-clean/SKILL.md) | Read-only inventory → exact items → user confirmation → cleanup and verification | Cleanup results and space recovered |
 | [PR](skills/llenger-pr/SKILL.md) | Check state and destination → resume authorized actions → verify the result | A local commit, remote branch, or GitHub PR |
+| [GPTSeek](skills/llenger-gptseek/SKILL.md) | GPT plans → DeepSeek executes → GPT verifies | Deliverables, model roles, and verification results |
 
 - **Settle the scope.** Investigate what the repository can answer, then discuss choices that affect product direction or acceptance.
 - **Make evidence checkable.** Separate source facts, runtime observations, and inference. Test behavior; verify the running version and important side effects.
-- **Keep the workflow small.** All nine skills are plain instructions with no runtime dependencies. They reuse an existing Reviewer and ship without a scheduler, model configuration, or role definitions.
+- **Keep the workflow small.** All skills are plain instructions. The repository ships no scheduler, model configuration, or role definitions.
 
 Feature prepares a local feature branch by default. All other branch creation, commits, pushes, PRs, merges, and deployments follow the authorization given in the conversation. Missing verification or independent review is reported explicitly.
 
 ## Hosts and review
+
+**GPTSeek** requires Codex support for selecting subagent models and access to the selected model through OpenCode Go. If you use Magpie, open **Agents → Codex → Details**, enable **Codex subagents on any model**, and start a new Codex thread. Invoke the skill there. Codex manages the subagents within that thread.
 
 **How / Feature / Debug / Review** use the existing `Explorer` for read-only code discovery when an initial search in a large repository leaves entry points or call paths to trace across modules. The main agent handles straightforward lookups or continues directly when Explorer is unavailable. **Agents / Ablation / Upstream Merge / Clean / PR** run in the main agent.
 
@@ -156,7 +171,7 @@ The Reviewer reviews only: it does not edit the code or spawn subagents. The mai
 <details>
 <summary>Invocation policy and host details</summary>
 
-Codex can select How and Review from natural-language requests. Debug can be selected when the user asks to diagnose or fix a specific failure. Clean remains available for disk space and build cache requests. Agents, Feature, Ablation, Upstream Merge, and PR use explicit `$` invocation. Existing ZCode entry points use slash commands.
+Codex can select How and Review from natural-language requests. Debug can be selected when the user asks to diagnose or fix a specific failure. Clean remains available for disk space and build cache requests. Agents, Feature, Ablation, Upstream Merge, PR, and GPTSeek use explicit `$` invocation. Existing ZCode entry points use slash commands.
 
 This repository does not supply a Reviewer role file or change existing role or model settings. See the [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills) for installation and discovery.
 
