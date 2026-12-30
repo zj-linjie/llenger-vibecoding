@@ -1,0 +1,7 @@
+interface:
+  display_name: "compare · Explorer + DeepExplorer"
+  short_description: "让 Explorer 和 DeepExplorer 独立探索同一问题，核对证据并解释分歧"
+  default_prompt: "$compare 请只读交叉核对当前项目的启动入口和主要调用路径。"
+
+policy:
+  allow_implicit_invocation: false

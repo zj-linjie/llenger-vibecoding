@@ -8,7 +8,7 @@
 
 **看懂项目，做出功能，修到根因。**
 
-十个轻量开发 Skill。PR 和 GPTSeek 当前面向 **Codex**，其余入口支持 **Codex / ZCode**。Feature 和 Debug 以实际验证和独立 Review 收尾。
+十个轻量开发工作流和三个可选的 **Codex** 子代理快捷入口。PR 和 GPTSeek 当前面向 **Codex**，其余八个工作流支持 **Codex / ZCode**。Feature 和 Debug 以实际验证和独立 Review 收尾。
 
 [选一个入口](#选一个入口) · [安装](#安装) · [宿主与审查](#宿主与审查) · [设计与验证](#设计与验证)
 
@@ -102,7 +102,19 @@ $llenger-gptseek fast 修复搜索结果重复的问题，验证分页场景。
 
 每次调用默认使用 **DeepSeek V4.1 Flash**。只有明确指定 `fast` 才使用 **Flash Fast**。同一次任务的所有子代理沿用所选模型，派发失败时会报告原因。
 
-十个入口各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
+十个工作流各自独立。How 不作为开发的前置步骤；已有 handoff 继续承接工作进度。
+
+### 子代理快捷入口 · 仅限 Codex
+
+用 [`$explore`](skills/explore/SKILL.md) 指定 Explorer，用 [`$deep`](skills/deep/SKILL.md) 指定 DeepExplorer。[`$compare`](skills/compare/SKILL.md) 让两者独立定位同一问题，由主 Agent 核对分歧。
+
+```text
+$explore 找出登录入口。
+$deep 追踪会话刷新的调用路径。
+$compare 核对会话过期后是否重试。
+```
+
+三个入口均需显式调用，按需[单独安装并配置角色](docs/multi-agent.md)。
 
 ## 安装
 
@@ -148,7 +160,7 @@ ln -s "$PWD/skills/llenger-gptseek" "$HOME/.agents/skills/llenger-gptseek"
 
 - **范围先清楚。** 查得到的问题先查，影响产品方向和验收的选择再集中讨论。
 - **证据能核查。** 区分源码事实、运行观察与推断；测试关注行为，验证确认运行版本和关键副作用。
-- **流程保持轻量。** 所有 Skill 都是纯指令，仓库不附带调度器、模型配置或角色定义。
+- **流程保持轻量。** 所有 Skill 都是纯指令，角色示例可选，链接 Skill 不会更改已有角色和模型。
 
 除 Feature 默认准备本地功能分支外，创建分支、commit、push、PR、合并和部署等操作按会话授权执行。缺少验证或独立审查时，会明确报告尚未完成的部分。
 

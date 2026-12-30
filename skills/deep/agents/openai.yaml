@@ -1,0 +1,7 @@
+interface:
+  display_name: "deep · DeepExplorer"
+  short_description: "用 DeepExplorer 只读定位代码和调用路径"
+  default_prompt: "$deep 请只读定位当前项目的启动入口和主要调用路径。"
+
+policy:
+  allow_implicit_invocation: false

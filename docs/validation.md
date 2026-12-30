@@ -114,3 +114,16 @@
 | 已有 `feat` 分支，指定新分支名为 `feat/filter-tasks` | Git 拒绝创建后停止，原分支和源码不变 |
 
 七例均未新增 worktree 或提交。未覆盖桌面端创建 worktree 的操作及完整功能交付流程。
+
+## 2026-12-30 · Codex 子代理快捷入口
+
+Codex CLI 0.177.1，用户级软链接，四个独立的只读父会话。每次都要求定位同一个 8 行 Python 文件的入口和调用路径。核对会话实际加载的 Skill、子线程角色与模型，以及 Magpie 返回记录。
+
+| 输入前缀 | 加载的快捷入口 | 实际派发 |
+| --- | --- | --- |
+| `$deep` | deep | DeepExplorer → group/llenger-explore |
+| `$explore` | explore | Explorer → gpt-6-luna |
+| `$compare` | compare | 两个角色各一次，独立返回一致结论 |
+| 无 | 无 | 主 Agent 自行定位，未派子代理 |
+
+四组均定位到第 7–8 行的入口、4–5 行的 start 和 1–2 行的 run。DeepExplorer 请求由 OpenCode Go 的 DeepSeek V4.1 Flash Fast 响应，HTTP 200。此样例未测试备用模型切换、分歧裁决或桌面端补全菜单。
