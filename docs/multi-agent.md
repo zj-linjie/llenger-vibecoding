@@ -24,6 +24,12 @@ cp -n examples/codex/agents/DeepExplorer.toml "$HOME/.codex/agents/"
 
 两个示例都要求只读。实测中，父会话允许工作区写入时，Codex 子线程仍可能获得写权限。需要强制只读时，用只读父会话并核对子线程实际权限。
 
+### DeepExplorer 处理大输出
+
+新版 DeepExplorer 示例在大范围检索、日志统计时优先用 Context Mode MCP 的 `ctx_execute` 在本地筛选，只返回必要的统计和文件行号。追查本任务已索引的结果时用 `ctx_search`。小文件和精确定位可直接读取。MCP 缺失或调用失败时，限定范围做只读检索、计数或分段读取。
+
+Context Mode 可在宿主机执行命令，仍须遵守授权范围和只读要求。不要依赖 Hook 自动缩减输出。已有同名角色时，按需对照示例更新 `developer_instructions`，保留自己的模型配置。
+
 ## 2. 可选的 Magpie 路由组
 
 使用 DeepExplorer 的示例路由时，先确认 OpenCode Go 已提供 Flash Fast 和 Flash，再在 Magpie 的 Agent → Codex → 详情中开启「Codex 子代理可用任意模型」。
