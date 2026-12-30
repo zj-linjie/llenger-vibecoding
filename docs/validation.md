@@ -127,3 +127,17 @@ Codex CLI 0.177.1，用户级软链接，四个独立的只读父会话。每次
 | 无 | 无 | 主 Agent 自行定位，未派子代理 |
 
 四组均定位到第 7–8 行的入口、4–5 行的 start 和 1–2 行的 run。DeepExplorer 请求由 OpenCode Go 的 DeepSeek V4.1 Flash Fast 响应，HTTP 200。此样例未测试备用模型切换、分歧裁决或桌面端补全菜单。
+
+## 2026-12-31 · DeepExplorer 大输出
+
+Codex CLI 0.177.1，隔离 `CODEX_HOME`，只读父会话，通过显式 Skill 文件链接调用。直接注册 Context Mode 2.2.25 的 MCP 服务，未依赖 Hook。用 `$deep` 统计同一份合成日志（20,000 行，1,220,000 B，每 97 行一次 `code=RETRY`），要求提供首末原文。三组均返回 206 条，首末为 `events.log:97` 和 `events.log:19982`，原文一致。
+
+| 角色与环境 | DeepExplorer 工具轨迹 | 分析结果正文 |
+| --- | --- | ---: |
+| bb6b220，启用 MCP | 两次 `exec_command` | 205 + 152 B |
+| 新示例，启用 MCP | `tool_search` → `ctx_execute` | 206 B |
+| 新示例，无 MCP | 一次 `exec_command` | 209 B |
+
+按子线程工具结果正文的 UTF-8 字节计，不含工具发现、协议包装和父会话。Magpie 的 `group/llenger-explore` 均由 `opencode-go/deepseek-v4.1-flash-fast` 响应，HTTP 200。旧版也做了本地统计。新版单次样本的正文少 151 B，但两组各三次请求的 Magpie `in` 合计从 7,249 增至 13,715，不能推断节省 token。
+
+8 行 Python 样例中，`$deep` 用普通命令读取，`$explore` 使用 Explorer，`$compare` 两个角色均定位到入口及调用链。隔离 CLI 中裸输 `$deep` 曾由父代理自行执行，原样转发 Skill 链接给子代理也曾导致重复派发请求失败。未验证桌面补全、`ctx_search` 追查或真实项目的长会话收益。
