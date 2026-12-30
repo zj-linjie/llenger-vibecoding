@@ -4,7 +4,7 @@
 
 ## 目标与范围
 
-提供九个自包含的轻量 Skill。PR 入口当前面向 Codex，其他入口面向 Codex 与 ZCode。
+提供十个轻量工作流和三个可选的子代理快捷入口。PR、GPTSeek 和三个快捷入口面向 Codex，其余工作流支持 Codex 与 ZCode。
 
 - `$llenger-agents`：核对项目实际约定 → 创建或精简项目级 `AGENTS.md`；只读检查在对话中给出建议。
 - `$llenger-how`：只读理解项目或子系统 → 运行链路与部署关系 → 后续迭代入口；与已有 handoff 分工。
@@ -15,24 +15,26 @@
 - `$llenger-upstream-merge`：将作者上游合入 fork，检查上游风险、分层验证并用基线归因；按授权构建与装机，只读评估请求止于调查。
 - `$llenger-clean`：盘点清理候选 → 确认范围 → 清理并核验。
 - `$llenger-pr`：核对 Git 与 GitHub 状态，按仓库规则和当前授权交付工作分支、提交或 PR，并核验结果。
+- `$llenger-gptseek`：GPT 拆解与验收，DeepSeek 执行。
+- `$deep`、`$explore`、`$compare`：分别派 DeepExplorer、Explorer 或两者独立只读探索。模型由角色配置决定，调用失败时报告缺口。
 
 需求明确时直接推进；模糊时先结合项目上下文调查，再讨论影响实现的关键问题。Feature 任务书包含目标、范围、实现思路、验收条件和待定事项；Debug 诊断记录包含现象、复现方式、根因证据、修复方案和验证方法。
 
 ## 已确认的共同约束
 
-- Codex 可隐式调用 How、Review 和 Clean。Debug 仅在用户明确要求排查或修复具体故障时隐式调用。Agents、Feature、Ablation、Upstream Merge、PR 保留显式调用。
+- Codex 可隐式调用 How、Review 和 Clean。Debug 仅在用户明确要求排查或修复具体故障时隐式调用。Agents、Feature、Ablation、Upstream Merge、PR、GPTSeek 和三个快捷入口保留显式调用。
 - Agents 由主 Agent 完成，写入范围限于目标项目指令文件，复用仓库证据和已有约定。
 - How 由主 Agent 只读调查，默认在对话交付，不依赖 Reviewer，不作为其他 Skill 的前置步骤。
 - How、Feature、Debug、Review 在大型仓库中初步查找后仍需跨模块定位时，由主 Agent 调用一个既有 Explorer 只读定位关键文件与调用路径。简单定位或角色不可用时由主 Agent 继续。
 - Upstream Merge 由主 Agent 完成，不强制子 Agent；使用目标项目文档维护环境配方、版本规则和已知失败数据，不把案例与本机数据内嵌到通用 Skill。
 - Feature、Debug 由主 Agent 负责实现、验证、修正审查发现的问题与最终验收；现有 Reviewer 以新鲜上下文独立审查稳定后的变更。
 - Review 由主 Agent 调度一个既有 Reviewer，默认保持被审代码不变；Explorer 仅定位、ExpertAdvisor 仅专项分析、Executor 仅在获准修复后按需实现，均不代替 Reviewer，也不由 Reviewer 派生。
-- 不增加其他强制子 Agent，不启动完整 Team Mode，不新增 Python 脚本、调度器或角色 TOML；保留现有 Team Mode。
+- 不增加其他强制子 Agent，不启动完整 Team Mode，不新增 Python 脚本或调度器，角色 TOML 仅作可选示例；保留现有 Team Mode。
 - Reviewer 只审查相关变更，涵盖相关未跟踪文件；Feature、Debug 或获准修复的 Review 由主 Agent 处理阻塞问题并复审；仅审查时交付发现。
 - 无法复现、未执行测试、Reviewer 不可用以及剩余风险均如实报告，不编造成功。
 - Feature 仅在开始实现时默认创建或复用本地功能分支，沿用用户选择的工作目录，是否另开 worktree 由用户决定。其他分支操作按当次指令执行。
 - Feature、Debug 默认交付止于本地修改、必要验证和独立审查；How 默认交付只读解释，Review 默认交付审查发现。commit、push、PR、合并和其他外部写入按当次指令执行。
-- 项目不捆绑模型、角色配置或运行时依赖；安装时复用目标环境已有的 Reviewer。
+- 安装 Skill 不写入模型或角色配置。探索角色可参考 examples/codex/agents，审查复用目标环境已有的 Reviewer。
 
 ## 验收
 
@@ -48,6 +50,8 @@
 10. Agents 能为新项目写入已确认的约定，为已有项目提炼有依据的命令和限制，更新时保留仍有效的规则，并保持检查模式只读。
 11. PR 入口能根据现有状态补齐推送、更新或创建 PR，识别 fork 和上游目的地，按仓库规则处理指定目标分支并核验 GitHub 合并结果。合并和提交同时出现时，根据 PR 是否已包含本次交付内容判断从哪一步继续。
 12. Ablation 在相同条件下比较单个机制变更前后的结果，覆盖相关失败场景。只评估时在隔离副本实验，按证据交付取舍建议。
+
+快捷入口验收需核对显式选择、未点名对照、实际角色和调用结果。双角色仅一方返回时不得报告交叉验证通过。
 
 结构校验、隔离样例验证与真实项目验收分别记录；前两者不能替代真实使用验收。
 

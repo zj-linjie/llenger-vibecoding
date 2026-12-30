@@ -8,7 +8,7 @@
 
 **Understand the project. Build the feature. Fix the root cause.**
 
-Ten lightweight coding skills. PR and GPTSeek are currently available for **Codex**. The other skills support **Codex / ZCode**. Feature and Debug finish with verification and independent review.
+Ten lightweight coding workflows and three optional **Codex** agent shortcuts. PR and GPTSeek are currently available for **Codex**. The other eight workflows support **Codex / ZCode**. Feature and Debug finish with verification and independent review.
 
 [Choose an entry point](#choose-an-entry-point) · [Install](#install) · [Hosts and review](#hosts-and-review) · [Design and validation](#design-and-validation)
 
@@ -105,7 +105,19 @@ $llenger-gptseek fast Fix duplicate search results and verify pagination.
 
 Each invocation defaults to **DeepSeek V4.1 Flash**. Explicitly request `fast` to use **Flash Fast**. All subagents use the selected model throughout the task. GPTSeek reports dispatch failures without switching models.
 
-The ten entry points are independent. How is optional before development, and an existing handoff workflow continues to carry work-in-progress context.
+The ten workflows are independent. How is optional before development, and an existing handoff workflow continues to carry work-in-progress context.
+
+### Agent shortcuts · Codex only
+
+Explicitly invoke [`$explore`](skills/explore/SKILL.md) for Explorer or [`$deep`](skills/deep/SKILL.md) for DeepExplorer. [`$compare`](skills/compare/SKILL.md) sends the same question to both independently and checks conflicting evidence.
+
+```text
+$explore Locate the login entry point.
+$deep Trace how the session gets refreshed.
+$compare Check whether expired sessions trigger a retry.
+```
+
+[Optional setup](docs/multi-agent.md) (Chinese) · Link the desired folders from `skills/` into `~/.agents/skills/`. Reuse existing roles or copy missing [examples](examples/codex/agents/) to `~/.codex/agents/`. Choose available model IDs before starting a new thread. The DeepExplorer example uses a Magpie group. Use a read-only parent session when write protection matters.
 
 ## Install
 
@@ -151,7 +163,7 @@ Use the examples above inside your target project. Existing ZCode entry points u
 
 - **Settle the scope.** Investigate what the repository can answer, then discuss choices that affect product direction or acceptance.
 - **Make evidence checkable.** Separate source facts, runtime observations, and inference. Test behavior; verify the running version and important side effects.
-- **Keep the workflow small.** All skills are plain instructions. The repository ships no scheduler, model configuration, or role definitions.
+- **Keep the workflow small.** All skills are plain instructions. Role examples are optional. Linking a skill leaves existing roles and models unchanged.
 
 Feature prepares a local feature branch by default. All other branch creation, commits, pushes, PRs, merges, and deployments follow the authorization given in the conversation. Missing verification or independent review is reported explicitly.
 
